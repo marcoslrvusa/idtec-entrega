@@ -1,0 +1,7 @@
+Logotipos IDTEC Treinamentos
+
+SVG = vetor (use sempre que possivel). PNG = fundo transparente, 1600 px de largura.
+Versao principal: fundo claro. Negativa: fundo escuro. Mono azul/branca: 1 cor.
+Atencao: estes vetores foram redesenhados a partir do arquivo de 400 px enviado pela marca. Para impressao grande (faixada, banner), peca o arquivo vetorial original ao designer que criou o logotipo.
+Tamanho minimo: digital 96 px de largura (simbolo 24 px); impresso 24 mm (simbolo 6 mm).
+Consulte o Brandbook para usos corretos e incorretos.
