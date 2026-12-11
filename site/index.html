@@ -884,7 +884,7 @@ window.IDTEC={
   gtmId:"",
   priceText:"Nível 1: R$ 2.650 à vista ou R$ 3.050 em 12x no cartão",           // opcional, ex.: "Nível 1 por R$ 2.780"
   inicioHora:"08:00",     // horário de início da turma na segunda (contagem regressiva)
-  vagas:{"2026-12-21":2},fechadas:["2026-12-28"],  /* 28/12 é a 2ª semana da turma especial; confirmar vagas */  /* confirmar vagas da turma especial */
+  vagas:{"2026-12-21":2},fechadas:["2026-12-28"],continuacoes:{"2026-12-28":"2026-12-21"},  /* 28/12 é a 2ª semana da turma especial; confirmar vagas */  /* confirmar vagas da turma especial */
   especiais:{"2026-12-21":{fim:"2026-12-30",nota:"Turma especial de fim de ano: treino em 21, 22, 23, 28 e 29/12, avaliação em 30/12. Todos os níveis"}},   // alternativa estática a turmasUrl
   google:null,            // {nota:"4,9",total:128,url:"https://..."}
   depoimentos:[],         // [{texto:"...",nome:"Fulano",funcao:"Técnico N2"}]
@@ -923,7 +923,7 @@ function mondays(n){var d=addD(today(),2);while(d.getDay()!==1)d=addD(d,1);var a
 var LIVE=null,LIVE_TRIED=false;
 function info(m){var k=iso(m),l=LIVE&&LIVE[k]||{},fe=l.fechada===true||(C.fechadas||[]).indexOf(k)>-1,v=typeof l.vagas==='number'?l.vagas:(C.vagas&&typeof C.vagas[k]==='number'?C.vagas[k]:null);return{closed:fe||v===0,v:v}}
 function closed(m){return info(m).closed}
-function status(m){var i=info(m),sp=esp(m);if(sp&&!i.closed)return{t:'Especial · '+(i.v===null?'inscrições abertas':i.v===1?'resta 1 vaga':'restam '+i.v+' vagas'),c:(i.v!==null&&i.v<=3)?'w':''};if(i.closed)return{t:i.v===0&&!(LIVE&&LIVE[iso(m)]&&LIVE[iso(m)].fechada)?'Lotada':'Turma fechada',c:'r'};if(i.v!==null)return{t:i.v===1?'Resta 1 vaga':'Restam '+i.v+' vagas',c:i.v<=3?'w':''};var h=holIn(m);if(h)return{t:'Feriado: '+h,c:'w'};return{t:'Inscrições abertas',c:''}}
+function status(m){var i=info(m),sp=esp(m);if(sp&&!i.closed)return{t:'Especial · '+(i.v===null?'inscrições abertas':i.v===1?'resta 1 vaga':'restam '+i.v+' vagas'),c:(i.v!==null&&i.v<=3)?'w':''};var ct=(C.continuacoes||{})[iso(m)];if(ct)return{t:'2ª semana da turma de '+fmt(parse(ct)),c:'r'};if(i.closed)return{t:i.v===0&&!(LIVE&&LIVE[iso(m)]&&LIVE[iso(m)].fechada)?'Lotada':'Turma fechada',c:'r'};if(i.v!==null)return{t:i.v===1?'Resta 1 vaga':'Restam '+i.v+' vagas',c:i.v<=3?'w':''};var h=holIn(m);if(h)return{t:'Feriado: '+h,c:'w'};return{t:'Inscrições abertas',c:''}}
 var WK=mondays(8);
 function firstOpen(){return WK.filter(function(m){return!closed(m)})[0]||WK[0]}
 var FIRST=firstOpen();
